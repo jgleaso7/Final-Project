@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CrediFit AI | Smarter Credit Readiness</title>
+  <style>
+    :root {
+      --navy: #0b1220;
+      --blue: #2563eb;
+      --sky: #38bdf8;
+      --green: #22c55e;
+      --gray: #64748b;
+      --light: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: var(--light);
+      color: var(--navy);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0b1220 0%, #172554 55%, #2563eb 100%);
+      color: white;
+      padding: 28px 8% 80px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 70px;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--sky);
+    }
+
+    .nav-links a {
+      color: #dbeafe;
+      text-decoration: none;
+      margin-left: 24px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 5rem);
+      line-height: 1.02;
+      margin-bottom: 24px;
+      letter-spacing: -2px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #dbeafe;
+      max-width: 650px;
+      margin-bottom: 30px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 800;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: white;
+      color: var(--blue);
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(255,255,255,0.35);
+      color: white;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(18px);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .score-circle {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      margin: 10px auto 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: conic-gradient(var(--green) 78%, rgba(255,255,255,0.2) 0);
+    }
+
+    .score-inner {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: #0f172a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-inner strong {
+      font-size: 2.6rem;
+    }
+
+    .score-inner small {
+      color: #bfdbfe;
+    }
+
+    .hero-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .hero-card ul {
+      list-style: none;
+      margin-top: 18px;
+    }
+
+    .hero-card li {
+      padding: 10px 0;
+      color: #e0f2fe;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+
+    section {
+      padding: 78px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 46px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(2rem, 3vw, 3rem);
+      margin-bottom: 14px;
+      letter-spacing: -1px;
+    }
+
+    .section-title p {
+      color: var(--gray);
+      font-size: 1.08rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    .icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: #dbeafe;
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 1.25rem;
+    }
+
+    .card p {
+      color: var(--gray);
+    }
+
+    .demo-section {
+      background: #eef6ff;
+    }
+
+    .demo-wrap {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 30px;
+      align-items: start;
+    }
+
+    .calculator {
+      background: white;
+      border-radius: 28px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    label {
+      display: block;
+      font-weight: 800;
+      margin: 16px 0 8px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid #cbd5e1;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    button {
+      width: 100%;
+      margin-top: 22px;
+      padding: 15px;
+      border: none;
+      border-radius: 16px;
+      background: var(--blue);
+      color: white;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .result-box {
+      background: var(--navy);
+      color: white;
+      border-radius: 28px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      min-height: 420px;
+    }
+
+    .result-score {
+      font-size: 4.5rem;
+      font-weight: 900;
+      line-height: 1;
+      margin: 20px 0 8px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #bae6fd;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .advice {
+      margin-top: 22px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 18px;
+      color: #e0f2fe;
+    }
+
+    .bar {
+      width: 100%;
+      height: 12px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 18px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 68%;
+      background: linear-gradient(90deg, var(--sky), var(--green));
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .pricing {
+      background: white;
+    }
+
+    .price-card {
+      text-align: center;
+      border: 2px solid var(--border);
+    }
+
+    .price-card.featured {
+      border-color: var(--blue);
+      transform: scale(1.03);
+    }
+
+    .price {
+      font-size: 2.8rem;
+      font-weight: 900;
+      margin: 12px 0;
+    }
+
+    .price span {
+      font-size: 1rem;
+      color: var(--gray);
+    }
+
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 34px 8%;
+    }
+
+    @media (max-width: 900px) {
+      .hero, .demo-wrap, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .nav-links a {
+        margin: 0 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">CrediFit <span>AI</span></div>
+      <div class="nav-links">
+        <a href="#problem">Problem</a>
+        <a href="#solution">Solution</a>
+        <a href="#demo">Demo</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <div>
+        <h1>Credit readiness for young professionals.</h1>
+        <p>CrediFit AI helps students and recent graduates understand how ready they are for major financial moves, including auto loans, apartments, and first credit cards.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#demo">Try the Demo</a>
+          <a class="btn btn-secondary" href="#solution">See How It Works</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="score-circle">
+          <div class="score-inner">
+            <strong>78</strong>
+            <small>Readiness Score</small>
+          </div>
+        </div>
+        <h3>AI financial prep, simplified.</h3>
+        <p style="color:#dbeafe;">Get a clear readiness score, personalized action steps, and a simple explanation of what lenders may care about.</p>
+        <ul>
+          <li>✓ Budget pressure scan</li>
+          <li>✓ Debt-to-income estimate</li>
+          <li>✓ Loan readiness guidance</li>
+          <li>✓ Personalized next steps</li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <section id="problem">
+    <div class="section-title">
+      <h2>The problem</h2>
+      <p>Many students graduate with income potential but limited credit knowledge. They need practical financial guidance before making expensive decisions.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="icon">🎓</div>
+        <h3>New graduates lack guidance</h3>
+        <p>Students often understand classes and careers better than credit scores, monthly payments, and lender expectations.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🚗</div>
+        <h3>Big purchases happen fast</h3>
+        <p>Cars, apartments, relocation costs, and credit cards can hit right after graduation, before young professionals are fully prepared.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📉</div>
+        <h3>Small mistakes get expensive</h3>
+        <p>Over-borrowing or missing payments can create long-term financial stress and weaken future borrowing options.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="solution" style="background:white;">
+    <div class="section-title">
+      <h2>Our solution</h2>
+      <p>CrediFit AI turns basic financial information into a simple credit readiness score and action plan.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="icon">1</div>
+        <h3>Enter your numbers</h3>
+        <p>Add income, estimated monthly debt, rent, savings, and credit profile information.</p>
+      </div>
+      <div class="card">
+        <div class="icon">2</div>
+        <h3>Get a readiness score</h3>
+        <p>The app gives a score based on affordability, debt load, savings cushion, and credit habits.</p>
+      </div>
+      <div class="card">
+        <div class="icon">3</div>
+        <h3>Follow the action plan</h3>
+        <p>Users receive plain-English next steps before applying for loans or signing major contracts.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo" class="demo-section">
+    <div class="section-title">
+      <h2>Demo application</h2>
+      <p>Use the toy demo below to estimate a credit readiness score. This is not financial advice, but it shows how the product would work.</p>
+    </div>
+
+    <div class="demo-wrap">
+      <div class="calculator">
+        <h3>Credit Readiness Calculator</h3>
+        <p style="color:var(--gray);">Enter sample numbers to generate a mock readiness score.</p>
+
+        <label for="income">Monthly income after taxes</label>
+        <input type="number" id="income" value="4200" min="0" />
+
+        <label for="debt">Monthly debt payments</label>
+        <input type="number" id="debt" value="450" min="0" />
+
+        <label for="rent">Expected monthly rent or housing cost</label>
+        <input type="number" id="rent" value="1200" min="0" />
+
+        <label for="savings">Emergency savings</label>
+        <input type="number" id="savings" value="3500" min="0" />
+
+        <label for="credit">Credit behavior</label>
+        <select id="credit">
+          <option value="25">Excellent: always pay on time</option>
+          <option value="18" selected>Good: usually pay on time</option>
+          <option value="10">Limited: new to credit</option>
+          <option value="3">Needs work: missed payments</option>
+        </select>
+
+        <button onclick="calculateScore()">Calculate Readiness</button>
+      </div>
+
+      <div class="result-box">
+        <span class="tag">Mock AI Result</span>
+        <h3>Your estimated readiness score</h3>
+        <div class="result-score" id="score">78</div>
+        <p id="rating">Strong readiness</p>
+        <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+        <div class="advice" id="advice">
+          You appear to have manageable debt, a reasonable housing estimate, and a solid savings cushion. Your next step is to compare loan terms before applying.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="pricing">
+    <div class="section-title">
+      <h2>Simple pricing</h2>
+      <p>CrediFit AI would use a freemium model for students and a paid partnership model for universities and financial institutions.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card price-card">
+        <h3>Student</h3>
+        <div class="price">Free</div>
+        <p>Basic readiness score, budgeting tips, and credit education tools.</p>
+      </div>
+      <div class="card price-card featured">
+        <h3>Pro</h3>
+        <div class="price">$8<span>/month</span></div>
+        <p>Advanced action plans, loan comparison support, and personalized financial goals.</p>
+      </div>
+      <div class="card price-card">
+        <h3>Partner</h3>
+        <div class="price">Custom</div>
+        <p>Universities and banks can offer CrediFit AI as a financial wellness tool.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>CrediFit AI</strong> | A student-built FinTech startup concept</p>
+    <p>This demo is for educational purposes only and does not provide financial advice.</p>
+  </footer>
+
+  <script>
+    function calculateScore() {
+      const income = Number(document.getElementById('income').value);
+      const debt = Number(document.getElementById('debt').value);
+      const rent = Number(document.getElementById('rent').value);
+      const savings = Number(document.getElementById('savings').value);
+      const credit = Number(document.getElementById('credit').value);
+
+      if (income <= 0) {
+        alert('Please enter a monthly income greater than zero.');
+        return;
+      }
+
+      const totalObligations = debt + rent;
+      const dti = totalObligations / income;
+      const savingsMonths = savings / Math.max(totalObligations, 1);
+
+      let affordabilityScore = Math.max(0, 35 - dti * 55);
+      let savingsScore = Math.min(25, savingsMonths * 8);
+      let incomeScore = Math.min(15, income / 300);
+
+      let finalScore = Math.round(affordabilityScore + savingsScore + incomeScore + credit);
+      finalScore = Math.max(0, Math.min(100, finalScore));
+
+      let rating = '';
+      let advice = '';
+
+      if (finalScore >= 80) {
+        rating = 'Excellent readiness';
+        advice = 'You look well positioned. Your debt load appears manageable, your savings cushion is strong, and your credit habits support future applications. Compare offers before committing.';
+      } else if (finalScore >= 65) {
+        rating = 'Strong readiness';
+        advice = 'You are in a solid position, but there is room to improve. Focus on lowering monthly debt, increasing savings, or improving credit consistency before taking on a major new payment.';
+      } else if (finalScore >= 45) {
+        rating = 'Moderate readiness';
+        advice = 'You may want to slow down before making a major purchase. Build more savings, reduce debt, and make sure the monthly payment fits comfortably in your budget.';
+      } else {
+        rating = 'Needs improvement';
+        advice = 'Your current numbers suggest financial pressure. Consider delaying a major loan, building emergency savings, and paying down monthly obligations first.';
+      }
+
+      document.getElementById('score').textContent = finalScore;
+      document.getElementById('rating').textContent = rating;
+      document.getElementById('advice').textContent = advice;
+      document.getElementById('barFill').style.width = finalScore + '%';
+    }
+
+    calculateScore();
+  </script>
+</body>
+</html>
